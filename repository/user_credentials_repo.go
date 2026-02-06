@@ -123,3 +123,25 @@ func (r *UserCredentialsRepository) Delete(id int) (int64, error) {
 
 	return result.RowsAffected()
 }
+
+func (r *UserCredentialsRepository) FindByEmail(email string, ignoreErrNoRows bool) (*models.UserCredentials, error) {
+	stmt, err := r.db.Prepare(queries.FindUserCredentialsByEmailQuery())
+	if err != nil {
+		return nil, err
+	}
+	defer stmt.Close()
+
+	credentials := &models.UserCredentials{}
+	err = stmt.QueryRow(email).Scan(
+		&credentials.Id,
+		&credentials.UserId,
+		&credentials.Email,
+		&credentials.PwdHash,
+		&credentials.Phone,
+		&credentials.RegistrationDate,
+	)
+	if err != nil && !(err == sql.ErrNoRows && ignoreErrNoRows) {
+		return nil, err
+	}
+	return credentials, nil
+}

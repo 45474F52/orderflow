@@ -28,10 +28,17 @@ var (
 	DELETE FROM users_credentials
 	WHERE id = $1
 	`
+
+	findUserCredentialsByEmailQuery = `
+	SELECT *
+	FROM users_credentials
+	WHERE email = $1
+	`
 )
 
-func GetAllUserCredentialsQuery() string { return getAllUserCredentialsQuery }
-func GetUserCredentialsQuery() string    { return getUserCredentialsQuery }
-func CreateUserCredentialsQuery() string { return createUserCredentialsQuery }
-func UpdateUserCredentialsQuery() string { return updateUserCredentialsQuery }
-func DeleteUserCredentialsQuery() string { return deleteUserCredentialsQuery }
+func GetAllUserCredentialsQuery() string      { return getAllUserCredentialsQuery }
+func GetUserCredentialsQuery() string         { return getUserCredentialsQuery }
+func CreateUserCredentialsQuery() string      { return createUserCredentialsQuery }
+func UpdateUserCredentialsQuery() string      { return updateUserCredentialsQuery }
+func DeleteUserCredentialsQuery() string      { return deleteUserCredentialsQuery }
+func FindUserCredentialsByEmailQuery() string { return findUserCredentialsByEmailQuery }
